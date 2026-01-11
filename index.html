@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mig Auxílio</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#000;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* CANVAS DA CHUVA */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+
+/* IMAGEM */
+.banner img{
+  width:100%;
+  max-width:280px;
+  margin-bottom:30px;
+  filter: drop-shadow(0 0 15px #ff9900);
+}
+
+/* BOTÃO */
+.btn{
+  width:80%;
+  margin:auto;
+  padding:16px;
+  background:linear-gradient(135deg,#ff9900,#ff6600);
+  color:#000;
+  font-size:18px;
+  font-weight:bold;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:
+    0 0 18px rgba(255,140,0,0.8),
+    inset 0 0 6px rgba(255,255,255,0.4);
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:
+    0 0 28px rgba(255,140,0,1),
+    inset 0 0 8px rgba(255,255,255,0.6);
+}
+
+.btn:active{
+  transform:scale(0.96);
+}
+</style>
+</head>
+
+<body>
+
+<!-- CANVAS CHUVA -->
+<canvas id="chuva"></canvas>
+
+<div class="container">
+
+  <div class="banner">
+    <img src="sua-imagem.png" alt="Auxílio">
+  </div>
+
+  <button class="btn" onclick="ativar()">
+    INGETAR AUXÍLIO – 80%🍓
+  </button>// FOV
+document.getElementById('fovSlider').oninput=function(){
+document.getElementById('fovValue').textContent=`FOV: [ ${this.value} ]`;
+};
+
+</div>
+
+<script>
+function ativar(){
+  alert("Auxílio Ativado 🍓");
+}
+
+/* ===== CHUVA DE LETRAS ===== */
+const canvas = document.getElementById("chuva");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letras = "HACK AUXÍLIO MIG 🍓";
+const fonte = 16;
+const colunas = canvas.width / fonte;
+const gotas = [];
+
+for(let x=0;x<colunas;x++){
+  gotas[x] = Math.random() * canvas.height;
+}
+
+function desenharChuva(){
+  ctx.fillStyle = "rgba(0,0,0,0.15)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#ff9900";
+  ctx.font = fonte + "px monospace";
+
+  for(let i=0;i<gotas.length;i++){
+    const texto = letras.charAt(Math.floor(Math.random() * letras.length));
+    ctx.fillText(texto, i * fonte, gotas[i] * fonte);
+
+    if(gotas[i] * fonte > canvas.height && Math.random() > 0.975){
+      gotas[i] = 0;
+    }
+    gotas[i]++;
+  }
+}
+
+setInterval(desenharChuva, 50);
+
+window.onresize = ()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+};
+</script>
+
+</body>
+</html>
